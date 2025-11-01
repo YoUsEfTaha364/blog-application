@@ -1,11 +1,23 @@
 <?php
 
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\ThemeController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
+
+
+Route::controller(ThemeController::class)->group(function(){
+     Route::get("/","index")->name("theme.index");
+     Route::get("category","category")->name("theme.category");
+     Route::get("contact","contact")->name("theme.contact");
+     Route::get("singleBlog","singleBlog")->name("theme.singleBlog");
+    //  Route::get("register","register")->name("theme.register");
+    //  Route::get("login","login")->name("theme.login");
 });
+
+
+
+
 
 Route::get('/dashboard', function () {
     return view('dashboard');
