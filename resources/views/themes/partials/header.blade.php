@@ -1,4 +1,12 @@
-  <header class="header_area">
+ 
+ @php
+ use App\Models\Category;
+  $headerCategories=Category::get();
+ @endphp
+ 
+ 
+ 
+ <header class="header_area">
     <div class="main_menu">
       <nav class="navbar navbar-expand-lg navbar-light">
         <div class="container box_1620">
@@ -17,9 +25,11 @@
                 <a href="{{route("theme.category")}}" class="nav-link dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true"
                   aria-expanded="false">Categories</a>
                 <ul class="dropdown-menu">
-                  <li class="nav-item"><a class="nav-link" href="{{route("theme.category")}}">Food</a></li>
-                  <li class="nav-item"><a class="nav-link" href="{{route("theme.category")}}">Bussiness</a></li>
-                  <li class="nav-item"><a class="nav-link" href="{{route("theme.category")}}">Travel</a></li>
+                  @foreach ($headerCategories as $category )
+                  <li class="nav-item"><a class="nav-link" href="{{route("theme.category")}}">{{ $category->name }}</a></li>
+                  @endforeach
+                  
+                
                 </ul>
               </li>
               <li class="nav-item @yield("contact-active")"><a class="nav-link" href="{{route("theme.contact")}}">Contact</a></li>
