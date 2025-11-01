@@ -1,10 +1,13 @@
 <?php
 
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\SubscriberController;
 use App\Http\Controllers\ThemeController;
 use Illuminate\Support\Facades\Route;
 
 
+
+/// themes
 
 Route::controller(ThemeController::class)->group(function(){
      Route::get("/","index")->name("theme.index");
@@ -14,6 +17,13 @@ Route::controller(ThemeController::class)->group(function(){
     //  Route::get("register","register")->name("theme.register");
     //  Route::get("login","login")->name("theme.login");
 });
+
+
+     //subscribers  
+
+     Route::post("subscriber/store",[SubscriberController::class,"store"])->name("subscriber.store");
+
+
 
 
 
