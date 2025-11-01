@@ -39,22 +39,54 @@
           </div>
         </div>
         <div class="col-md-8 col-lg-9">
-          <form action="#/" class="form-contact contact_form" action="contact_process.php" method="post" id="contactForm" novalidate="novalidate">
+
+                            @error("email")
+                     <span style="color:red">{{ $message }}</span>
+                  @enderror
+
+                                   @if (session('status'))
+    <div class="alert alert-success">
+        {{ session('status') }}
+    </div>
+@endif
+       
+          <form action="{{route("contact.store")}}" class="form-contact contact_form"  method="post" id="contactForm" method="post">
+            @csrf
             <div class="row">
               <div class="col-lg-5">
+                
+                            @error("name")
+                     <span style="color:red">{{ $message }}</span>
+                  @enderror
+
                 <div class="form-group">
-                  <input class="form-control" name="name" id="name" type="text" placeholder="Enter your name">
+                  <input value="{{ old("name") }}" class="form-control" name="name" id="name" type="text" placeholder="Enter your name">
                 </div>
+                
+                            @error("email")
+                     <span style="color:red">{{ $message }}</span>
+                  @enderror
+
                 <div class="form-group">
-                  <input class="form-control" name="email" id="email" type="email" placeholder="Enter email address">
+                  <input value="{{ old("email") }}" class="form-control" name="email" id="email" type="email" placeholder="Enter email address">
                 </div>
+                
+                            @error("subject")
+                     <span style="color:red">{{ $message }}</span>
+                  @enderror
+
                 <div class="form-group">
-                  <input class="form-control" name="subject" id="subject" type="text" placeholder="Enter Subject">
+                  <input value="{{ old("subject") }}" class="form-control" name="subject" id="subject" type="text" placeholder="Enter Subject">
                 </div>
               </div>
+              
+                            @error("message")
+                     <span style="color:red">{{ $message }}</span>
+                  @enderror
+
               <div class="col-lg-7">
                 <div class="form-group">
-                    <textarea class="form-control different-control w-100" name="message" id="message" cols="30" rows="5" placeholder="Enter Message"></textarea>
+                    <textarea class="form-control different-control w-100" name="message" id="message" cols="30" rows="5" placeholder="Enter Message">{{ old("message") }}</textarea>
                 </div>
               </div>
             </div>

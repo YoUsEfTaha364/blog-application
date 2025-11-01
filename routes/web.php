@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\ContactController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\SubscriberController;
 use App\Http\Controllers\ThemeController;
@@ -22,6 +23,14 @@ Route::controller(ThemeController::class)->group(function(){
      //subscribers  
 
      Route::post("subscriber/store",[SubscriberController::class,"store"])->name("subscriber.store");
+
+
+
+
+
+     //contacts  
+
+     Route::post("contact/store",[ContactController::class,"store"])->name("contact.store");
 
 
 
