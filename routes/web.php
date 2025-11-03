@@ -17,8 +17,7 @@ Route::controller(ThemeController::class)->group(function(){
      Route::get("category/{id}","category")->name("theme.category");
      Route::get("contact","contact")->name("theme.contact");
      Route::get("singleBlog","singleBlog")->name("theme.singleBlog");
-    //  Route::get("register","register")->name("theme.register");
-    //  Route::get("login","login")->name("theme.login");
+  
 });
 
 
@@ -43,10 +42,6 @@ Route::controller(ThemeController::class)->group(function(){
   Route::post("comment/store/{id}",[CommentController::class,"store"])->name("comments.store");
 
 
-
-Route::get('/dashboard', function () {
-    return view('dashboard');
-})->middleware(['auth', 'verified'])->name('dashboard');
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');

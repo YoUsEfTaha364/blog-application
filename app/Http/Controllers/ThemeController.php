@@ -10,10 +10,12 @@ class ThemeController extends Controller
 {
     public function index(){
          $blogs=Blog::paginate("1");
+         $sliderBlogs=Blog::latest()->take(5)->get();
+
 
         
         
-        return view("themes.index",compact("blogs"));
+        return view("themes.index",compact("blogs","sliderBlogs"));
     }
     public function category($id){
         $categoryName=Category::find($id)->name;

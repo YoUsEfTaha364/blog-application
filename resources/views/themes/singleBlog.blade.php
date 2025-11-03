@@ -78,16 +78,8 @@
                   <div class="comment-list">
                       <div class="single-comment justify-content-between d-flex">
                           <div class="user justify-content-between d-flex">
-                              <div class="thumb">
-                                  <img src="{{asset("assets")}}/img/avatar.png" width="50px">
-                              </div>
-                              <div class="desc">
-                                  <h5><a href="#">Ina Hayes</a></h5>
-                                  <p class="date">December 4, 2017 at 3:12 pm </p>
-                                  <p class="comment">
-                                      Never say goodbye till the end comes!
-                                  </p>
-                              </div>
+                             
+                              
                           </div>
                       </div>
                   </div>                                        				
@@ -141,109 +133,9 @@
         </div>
            
 
-        <!-- Start Blog Post Siddebar -->
-        <div class="col-lg-4 sidebar-widgets">
-          <div class="widget-wrap">
-            <div class="single-sidebar-widget newsletter-widget">
-              <h4 class="single-sidebar-widget__title">Newsletter</h4>
-              <div class="form-group mt-30">
-                <div class="col-autos">
-                  <input type="text" class="form-control" id="inlineFormInputGroup" placeholder="Enter email" onfocus="this.placeholder = ''"
-                    onblur="this.placeholder = 'Enter email'">
-                </div>
-              </div>
-              <button class="bbtns d-block mt-20 w-100">Subcribe</button>
-            </div>
-
-            <div class="single-sidebar-widget post-category-widget">
-              <h4 class="single-sidebar-widget__title">Catgory</h4>
-              <ul class="cat-list mt-20">
-                <li>
-                  <a href="#" class="d-flex justify-content-between">
-                    <p>Technology</p>
-                    <p>(03)</p>
-                  </a>
-                </li>
-                <li>
-                  <a href="#" class="d-flex justify-content-between">
-                    <p>Software</p>
-                    <p>(09)</p>
-                  </a>
-                </li>
-                <li>
-                  <a href="#" class="d-flex justify-content-between">
-                    <p>Lifestyle</p>
-                    <p>(12)</p>
-                  </a>
-                </li>
-                <li>
-                  <a href="#" class="d-flex justify-content-between">
-                    <p>Shopping</p>
-                    <p>(02)</p>
-                  </a>
-                </li>
-                <li>
-                  <a href="#" class="d-flex justify-content-between">
-                    <p>Food</p>
-                    <p>(10)</p>
-                  </a>
-                </li>
-              </ul>
-            </div>
-
-            <div class="single-sidebar-widget popular-post-widget">
-              <h4 class="single-sidebar-widget__title">Recent Post</h4>
-              <div class="popular-post-list">
-                <div class="single-post-list">
-                  <div class="thumb">
-                    <img class="card-img rounded-0" src="{{asset("assets")}}/img/blog/thumb/thumb1.png" alt="">
-                    <ul class="thumb-info">
-                      <li><a href="#">Adam Colinge</a></li>
-                      <li><a href="#">Dec 15</a></li>
-                    </ul>
-                  </div>
-                  <div class="details mt-20">
-                    <a href="blog-single.html">
-                      <h6>Accused of assaulting flight attendant miktake alaways</h6>
-                    </a>
-                  </div>
-                </div>
-                <div class="single-post-list">
-                  <div class="thumb">
-                    <img class="card-img rounded-0" src="{{asset("assets")}}/img/blog/thumb/thumb2.png" alt="">
-                    <ul class="thumb-info">
-                      <li><a href="#">Adam Colinge</a></li>
-                      <li><a href="#">Dec 15</a></li>
-                    </ul>
-                  </div>
-                  <div class="details mt-20">
-                    <a href="blog-single.html">
-                      <h6>Tennessee outback steakhouse the
-                        worker diagnosed</h6>
-                    </a>
-                  </div>
-                </div>
-                <div class="single-post-list">
-                  <div class="thumb">
-                    <img class="card-img rounded-0" src="{{asset("assets")}}/img/blog/thumb/thumb3.png" alt="">
-                    <ul class="thumb-info">
-                      <li><a href="#">Adam Colinge</a></li>
-                      <li><a href="#">Dec 15</a></li>
-                    </ul>
-                  </div>
-                  <div class="details mt-20">
-                    <a href="blog-single.html">
-                      <h6>Tennessee outback steakhouse the
-                        worker diagnosed</h6>
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <!-- End Blog Post Siddebar -->
-      </div>
+        
+        @include("themes.partials.sidebar")
+     
     
   </section>
 
