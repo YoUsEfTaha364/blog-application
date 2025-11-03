@@ -22,11 +22,11 @@
             <ul class="nav navbar-nav menu_nav justify-content-center">
               <li class="nav-item @yield("home-active")"><a class="nav-link" href="{{route("theme.index")}}">Home</a></li> 
               <li class="nav-item @yield("category-active") submenu dropdown">
-                <a href="{{route("theme.category")}}" class="nav-link dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true"
+                <a href="" class="nav-link dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true"
                   aria-expanded="false">Categories</a>
                 <ul class="dropdown-menu">
                   @foreach ($headerCategories as $category )
-                  <li class="nav-item"><a class="nav-link" href="{{route("theme.category")}}">{{ $category->name }}</a></li>
+                  <li class="nav-item"><a class="nav-link" href="{{route("theme.category",["id"=>$category->id])}}">{{ $category->name }}</a></li>
                   @endforeach
                   
                 
@@ -36,19 +36,41 @@
             </ul>
             
             <!-- Add new blog -->
-            <a href="#" class="btn btn-sm btn-primary mr-2">Add New</a>
+            @if (Auth::check())
+            <a href="{{ route("blogs.create") }}" class="btn btn-sm btn-primary mr-2">Add New</a>
+            @endif
+            
             <!-- End - Add new blog -->
 
             <ul class="nav navbar-nav navbar-right navbar-social">
               @if(!Auth::check())
               <a href="{{route("register")}}" class="btn btn-sm btn-warning">Register / Login</a>
               @else
-                    {{  Auth::user()->name }}
+
+              
+               <li class="nav-item @yield("category-active") submenu dropdown">
+                <a href="" class="nav-link dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true"
+                  aria-expanded="false">  {{  Auth::user()->name }}</a>
+                <ul class="dropdown-menu">
+
+                  <li  class="nav-item"><a style="text-align: center" class="nav-link" href="{{ route("blogs.my-blogs") }}">myBlogs</a></li>
+
+              
+                  <li class="nav-item"> <form action="{{ route("logout") }}" method="post">
+                      @csrf
+                     <button style="border:none;background-color: white;width:100%" class="nav-link" type="submit">logout</button>
+                    </form> </li>
+                
+                  
+                
+                </ul>
+              </li>
+                    {{-- {{  Auth::user()->name }}
                     <form action="{{ route("logout") }}" method="post">
                       @csrf
                      <button style="border: none;background-color: rgba(255, 255, 0, 0.214);margin-top:5px" type="submit">logout</button>
                     </form>
-                    
+                     --}}
 
               @endif
 

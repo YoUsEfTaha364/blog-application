@@ -2,17 +2,23 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Blog;
+use App\Models\Category;
 use Illuminate\Http\Request;
 
 class ThemeController extends Controller
 {
     public function index(){
+         $blogs=Blog::paginate("1");
+
         
-        return view("themes.index");
+        
+        return view("themes.index",compact("blogs"));
     }
-    public function category(){
-        
-        return view("themes.category");
+    public function category($id){
+        $categoryName=Category::find($id)->name;
+        $blogs=Blog::where("category_id",$id)->paginate(2);
+        return view("themes.category",compact("blogs","categoryName"));
     }
     public function contact(){
         
