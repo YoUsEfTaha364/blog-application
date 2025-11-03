@@ -41,7 +41,14 @@
               </div>
           
               <div class="comments-area">
-                  <h4>05 Comments</h4>
+                  <h4>{{count($blog->comments) }} Comments</h4>
+            
+
+
+
+  @if(count($blog->comments) >0)
+     @foreach ( $blog->comments as $comment )
+      
                   <div class="comment-list">
                       <div class="single-comment justify-content-between d-flex">
                           <div class="user justify-content-between d-flex">
@@ -49,31 +56,25 @@
                                   <img src="{{asset("assets")}}/img/avatar.png" width="50px">
                               </div>
                               <div class="desc">
-                                  <h5><a href="#">Emilly Blunt</a></h5>
-                                  <p class="date">December 4, 2017 at 3:12 pm </p>
+                                  <h5><a href="#">{{ $comment->name }}</a></h5>
+                                  <p class="date">{{ $comment->created_at }} </p>
                                   <p class="comment">
-                                      Never say goodbye till the end comes!
-                                  </p>
-                              </div>
-                          </div>
-                      </div>
-                  </div>
-                  <div class="comment-list">
-                      <div class="single-comment justify-content-between d-flex">
-                          <div class="user justify-content-between d-flex">
-                              <div class="thumb">
-                                  <img src="{{asset("assets")}}/img/avatar.png" width="50px">
-                              </div>
-                              <div class="desc">
-                                  <h5><a href="#">Maria Luna</a></h5>
-                                  <p class="date">December 4, 2017 at 3:12 pm </p>
-                                  <p class="comment">
-                                      Never say goodbye till the end comes!
+                                     {{ $comment->message }}
                                   </p>
                               </div>
                           </div>
                       </div>
                   </div>	
+     @endforeach
+     @endif
+
+
+
+
+
+
+
+
                   <div class="comment-list">
                       <div class="single-comment justify-content-between d-flex">
                           <div class="user justify-content-between d-flex">
@@ -94,25 +95,51 @@
 
               <div class="comment-form">
                   <h4>Leave a Reply</h4>
-                  <form>
+                        @if (session('createComment'))
+    <div class="alert alert-success">
+        {{ session('createComment') }}
+    </div>
+@endif
+                  <form action="{{ route("comments.store",["id"=>$blog->id]) }}" method="post">
+                    @csrf
                       <div class="form-group form-inline">
+                       
                         <div class="form-group col-lg-6 col-md-6 name">
-                          <input type="text" class="form-control" id="name" placeholder="Enter Name" onfocus="this.placeholder = ''" onblur="this.placeholder = 'Enter Name'">
+                           @error("name")
+                        <span style="color: red">{{ $message }}</span>
+                        @enderror
+                          <input value="{{ old("name") }}" name="name" type="text" class="form-control" id="name" placeholder="Enter Name" onfocus="this.placeholder = ''" onblur="this.placeholder = 'Enter Name'">
                         </div>
-                        <div class="form-group col-lg-6 col-md-6 email">
-                          <input type="email" class="form-control" id="email" placeholder="Enter email address" onfocus="this.placeholder = ''" onblur="this.placeholder = 'Enter email address'">
+                         
+                        <div  class="form-group col-lg-6 col-md-6 email">
+                           @error("email")
+                        <span style="color: red">{{ $message }}</span>
+                        @enderror
+                          <input value="{{ old("email") }}" name="email" type="email" class="form-control" id="email" placeholder="Enter email address" onfocus="this.placeholder = ''" onblur="this.placeholder = 'Enter email address'">
                         </div>										
                       </div>
+                       
                       <div class="form-group">
-                          <input type="text" class="form-control" id="subject" placeholder="Subject" onfocus="this.placeholder = ''" onblur="this.placeholder = 'Subject'">
+                         @error("subject")
+                        <span style="color: red">{{ $message }}</span>
+                        @enderror
+                          <input value="{{ old("subject") }}" name="subject" type="text" class="form-control" id="subject" placeholder="Subject" onfocus="this.placeholder = ''" onblur="this.placeholder = 'Subject'">
                       </div>
+                       
                       <div class="form-group">
-                          <textarea class="form-control mb-10" rows="5" name="message" placeholder="Messege" onfocus="this.placeholder = ''" onblur="this.placeholder = 'Messege'" required=""></textarea>
+                         @error("message")
+                        <span style="color: red">{{ $message }}</span>
+                        @enderror
+                          <textarea name="message" class="form-control mb-10" rows="5" name="message" placeholder="Messege" onfocus="this.placeholder = ''" onblur="this.placeholder = 'Messege'" required="">{{ old("message") }}</textarea>
                       </div>
-                      <a href="#" class="button submit_btn">Post Comment</a>	
+                  
+
+                      <button class="button submit_btn" type="submit">Post Comment	</button>
                   </form>
+                  
               </div>
         </div>
+           
 
         <!-- Start Blog Post Siddebar -->
         <div class="col-lg-4 sidebar-widgets">
@@ -217,6 +244,7 @@
         </div>
         <!-- End Blog Post Siddebar -->
       </div>
+    
   </section>
 
   <!--================ End Blog Post Area =================-->

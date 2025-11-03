@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\BlogController;
+use App\Http\Controllers\CommentController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\SubscriberController;
@@ -38,6 +39,8 @@ Route::controller(ThemeController::class)->group(function(){
    route::get("blogs/my-blogs",[BlogController::class,"myBlogs"])->name("blogs.my-blogs");
     Route::resource("blogs",BlogController::class);
 
+   //comments
+  Route::post("comment/store/{id}",[CommentController::class,"store"])->name("comments.store");
 
 
 
